@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <meta name="description" content="Professional QR Code Generator - Create custom QR codes with colors, logos, and easy download">
+    <title>QR Code Generator | HARSH DWIVEDI</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.1/build/qrcode.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <!-- Header Section -->
+        <header class="header">
+            <div class="logo">
+                <i class="fas fa-qrcode"></i>
+                <h1>QR<span>Genius</span></h1>
+            </div>
+            <p class="tagline">Create professional QR codes instantly</p>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <div class="generator-card">
+                <!-- Input Section -->
+                <div class="input-section">
+                    <div class="form-group">
+                        <label for="urlInput">
+                            <i class="fas fa-link"></i>
+                            URL or Text
+                        </label>
+                        <input 
+                            type="text" 
+                            id="urlInput" 
+                            placeholder="https://yourwebsite.com or any text"
+                            autocomplete="off"
+                        >
+                        <small class="input-hint">Enter any URL, text, or contact info</small>
+                    </div>
+
+                    <!-- Color Picker -->
+                    <div class="form-group">
+                        <label for="colorPicker">
+                            <i class="fas fa-palette"></i>
+                            QR Code Color
+                        </label>
+                        <div class="color-control">
+                            <input type="color" id="colorPicker" value="#000000">
+                            <span class="color-value">#000000</span>
+                        </div>
+                    </div>
+
+                    <!-- Background Color Picker -->
+                    <div class="form-group">
+                        <label for="bgColorPicker">
+                            <i class="fas fa-fill-drip"></i>
+                            Background Color
+                        </label>
+                        <div class="color-control">
+                            <input type="color" id="bgColorPicker" value="#ffffff">
+                            <span class="bg-color-value">#ffffff</span>
+                        </div>
+                    </div>
+
+                    <!-- Logo Upload -->
+                    <div class="form-group">
+                        <label for="logoUpload">
+                            <i class="fas fa-image"></i>
+                            Center Logo (Optional)
+                        </label>
+                        <div class="logo-upload-area">
+                            <input type="file" id="logoUpload" accept="image/*" hidden>
+                            <button type="button" class="upload-btn" id="uploadBtn">
+                                <i class="fas fa-cloud-upload-alt"></i>
+                                Choose Logo
+                            </button>
+                            <span id="logoFileName" class="logo-filename">No file chosen</span>
+                        </div>
+                        <button type="button" id="removeLogoBtn" class="remove-logo-btn" style="display: none;">
+                            <i class="fas fa-trash-alt"></i> Remove Logo
+                        </button>
+                    </div>
+
+                    <!-- Generate Button -->
+                    <button id="generateBtn" class="generate-btn">
+                        <i class="fas fa-magic"></i>
+                        Generate QR Code
+                    </button>
+                </div>
+
+                <!-- QR Code Display Section -->
+                <div class="qr-section">
+                    <div class="qr-container">
+                        <div id="qrWrapper" class="qr-wrapper">
+                            <canvas id="qrCanvas"></canvas>
+                            <div id="qrPlaceholder" class="qr-placeholder">
+                                <i class="fas fa-qrcode"></i>
+                                <p>Your QR code will appear here</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Download Buttons -->
+                    <div class="download-actions" id="downloadActions" style="display: none;">
+                        <button id="downloadPNG" class="download-btn png-btn">
+                            <i class="fas fa-download"></i>
+                            Download PNG
+                        </button>
+                        <button id="downloadSVG" class="download-btn svg-btn">
+                            <i class="fas fa-code"></i>
+                            Download SVG
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Footer with Copyright and Social Links -->
+        <footer class="footer">
+            <div class="footer-content">
+                <div class="copyright">
+                    <p>&copy; 2026 <span class="highlight">HARSH DWIVEDI</span>. All rights reserved.</p>
+                </div>
+                <div class="social-links">
+                    <a href="https://github.com/theharshdwivedi" target="_blank" rel="noopener noreferrer" class="social-link github">
+                        <i class="fab fa-github"></i>
+                        <span>GitHub</span>
+                    </a>
+                    <a href="https://www.linkedin.com/in/theharshdwivedi/" target="_blank" rel="noopener noreferrer" class="social-link linkedin">
+                        <i class="fab fa-linkedin-in"></i>
+                        <span>LinkedIn</span>
+                    </a>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
